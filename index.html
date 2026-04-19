@@ -1,0 +1,1297 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 12 – Inecuaciones | Matemática – Segundo Básico</title>
+    <meta name="description"
+        content="Guía didáctica interactiva sobre inecuaciones (desigualdades) para Segundo Básico – Colegio Escolaris">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --bg-claro: #f0f8ff;
+            --blanco: #ffffff;
+            --gris: #e8e8e8;
+            --sombra: 0 4px 20px rgba(0, 0, 0, .12);
+            --verde: #27ae60
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-claro);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw
+        }
+
+        .deck {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px;
+            opacity: 0;
+            pointer-events: none;
+            overflow-y: auto
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            pointer-events: auto
+        }
+
+
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--sombra);
+            transition: background .3s, transform .3s
+        }
+
+        .nav-arrow:hover {
+            background: var(--naranja);
+            transform: translateY(-50%) scale(1.12)
+        }
+
+        .nav-arrow.left {
+            left: 14px
+        }
+
+        .nav-arrow.right {
+            right: 14px
+        }
+
+        .nav-arrow:disabled {
+            opacity: .3;
+            cursor: default;
+            transform: translateY(-50%)
+        }
+
+        /* Progress Bar */
+        .progress {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+            transition: width .4s;
+            z-index: 100
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 12px;
+            right: 20px;
+            font-size: 13px;
+            color: var(--azul);
+            opacity: .6;
+            z-index: 100
+        }
+
+        /* ===== PORTADA ===== */
+        .portada {
+            background: linear-gradient(135deg, var(--azul) 0%, #1a3a47 100%);
+            color: #fff;
+            text-align: center;
+            justify-content: center
+        }
+
+        .portada h1 {
+            font-size: 2.4em;
+            margin-bottom: 8px
+        }
+
+        .portada .sub {
+            font-size: 1.1em;
+            opacity: .85;
+            margin-bottom: 10px
+        }
+
+        .portada .msg {
+            background: rgba(255, 255, 255, .15);
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-size: 1.05em;
+            margin-top: 18px;
+            display: inline-block;
+            line-height: 1.5
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--blanco);
+            border-radius: 16px;
+            box-shadow: var(--sombra);
+            padding: 28px 32px;
+            width: 100%;
+            max-width: 800px;
+            margin: 10px 0
+        }
+
+        .card h2 {
+            color: var(--azul);
+            font-size: 1.5em;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .card h3 {
+            color: var(--naranja);
+            font-size: 1.15em;
+            margin: 12px 0 6px
+        }
+
+        .obj-list {
+            list-style: none;
+            padding: 0
+        }
+
+        .obj-list li {
+            padding: 10px 14px;
+            margin: 8px 0;
+            background: var(--bg-claro);
+            border-left: 4px solid var(--naranja);
+            border-radius: 8px;
+            font-size: 1.05em
+        }
+
+        /* ===== CONTENT SLIDES ===== */
+        .content-slide {
+            background: var(--bg-claro)
+        }
+
+        .step-box {
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+            padding: 22px 28px;
+            max-width: 820px;
+            width: 100%
+        }
+
+        .step-box h2 {
+            color: var(--azul);
+            font-size: 1.45em;
+            margin-bottom: 12px
+        }
+
+        .step-box p {
+            color: #333;
+            line-height: 1.65;
+            margin-bottom: 10px
+        }
+
+        /* ===== FORMULA BOX ===== */
+        .formula {
+            background: linear-gradient(135deg, #fef9e7, #fdf2d0);
+            border: 2px solid var(--amarillo);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--azul);
+            margin: 14px 0;
+            letter-spacing: 1px
+        }
+
+        /* ===== EQUATION STEPS ===== */
+        .eq-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 10px 0;
+            font-family: 'Segoe UI', monospace;
+        }
+
+        .eq-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: background .3s
+        }
+
+        .eq-step .step-num {
+            background: var(--naranja);
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .85em;
+            font-weight: bold;
+            flex-shrink: 0
+        }
+
+        .eq-step .step-content {
+            flex: 1
+        }
+
+        .eq-step .step-note {
+            font-size: .85em;
+            color: #666;
+            font-style: italic;
+            margin-left: 8px
+        }
+
+        .eq-step.highlight {
+            background: #fff5eb;
+            border-left: 3px solid var(--naranja)
+        }
+
+        .eq-step.result {
+            background: #d4edda;
+            border-left: 3px solid var(--verde);
+            font-weight: bold
+        }
+
+        .eq-step.warning {
+            background: #fce4e4;
+            border-left: 3px solid var(--rojo)
+        }
+
+        /* ===== SYMBOL GRID ===== */
+        .symbol-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 14px 0
+        }
+
+        .symbol-card {
+            background: var(--bg-claro);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            border: 2px solid #cce0ef;
+            transition: transform .3s, border-color .3s
+        }
+
+        .symbol-card:hover {
+            border-color: var(--amarillo);
+            transform: scale(1.03)
+        }
+
+        .symbol-card .sym {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: var(--azul);
+            margin-bottom: 4px
+        }
+
+        .symbol-card .name {
+            font-size: 1em;
+            color: #555
+        }
+
+        .symbol-card .ex {
+            font-size: .9em;
+            color: #888;
+            margin-top: 4px
+        }
+
+        /* ===== CHANGE BOX ===== */
+        .change-box {
+            background: linear-gradient(135deg, #fce4e4, #fbe8d5);
+            border: 2px solid var(--rojo);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            text-align: center
+        }
+
+        .change-box .big-sym {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 6px 0
+        }
+
+        /* ===== QUIZ ===== */
+        .quiz-wrap {
+            max-width: 750px;
+            width: 100%
+        }
+
+        .q-block {
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+            padding: 20px 24px;
+            margin: 10px 0
+        }
+
+        .q-block p.q {
+            font-weight: bold;
+            color: var(--azul);
+            margin-bottom: 10px;
+            font-size: 1.05em
+        }
+
+        .q-block .opts {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .opt-btn {
+            background: var(--bg-claro);
+            border: 2px solid #cce0ef;
+            border-radius: 10px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 1em;
+            text-align: left;
+            transition: all .25s;
+            font-family: inherit
+        }
+
+        .opt-btn:hover {
+            border-color: var(--naranja);
+            background: #fff5eb
+        }
+
+        .opt-btn.correct {
+            background: #d4edda;
+            border-color: var(--verde);
+            color: #155724;
+            pointer-events: none
+        }
+
+        .opt-btn.wrong {
+            background: #f8d7da;
+            border-color: #c0392b;
+            color: #721c24
+        }
+
+        .feedback {
+            margin-top: 8px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: .95em;
+            display: none
+        }
+
+        .feedback.show {
+            display: block
+        }
+
+        .feedback.ok {
+            background: #d4edda;
+            color: #155724
+        }
+
+        .feedback.no {
+            background: #f8d7da;
+            color: #721c24
+        }
+
+        .retry-btn {
+            margin-top: 8px;
+            background: var(--naranja);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: .95em;
+            display: none;
+            font-family: inherit
+        }
+
+        .retry-btn.show {
+            display: inline-block
+        }
+
+        /* ===== GAME ===== */
+        .game-wrap {
+            max-width: 700px;
+            width: 100%;
+            text-align: center
+        }
+
+        .game-eq {
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+            padding: 24px;
+            margin-bottom: 16px
+        }
+
+        .game-eq .eq-display {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--azul);
+            margin-bottom: 14px
+        }
+
+        .game-eq .eq-question {
+            font-size: 1.05em;
+            color: #555;
+            margin-bottom: 12px
+        }
+
+        .game-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px
+        }
+
+        .game-opt {
+            background: var(--bg-claro);
+            border: 2px solid #cce0ef;
+            border-radius: 12px;
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all .25s;
+            text-align: center
+        }
+
+        .game-opt:hover {
+            border-color: var(--naranja);
+            background: #fff5eb;
+            transform: scale(1.03)
+        }
+
+        .game-opt.correct {
+            background: #d4edda;
+            border-color: var(--verde);
+            color: #155724;
+            pointer-events: none
+        }
+
+        .game-opt.wrong {
+            background: #f8d7da;
+            border-color: #c0392b;
+            color: #721c24
+        }
+
+        .game-feedback {
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 1em;
+            display: none
+        }
+
+        .game-feedback.show {
+            display: block
+        }
+
+        .game-score {
+            margin-top: 12px;
+            font-size: 1.1em;
+            color: var(--azul);
+            font-weight: bold
+        }
+
+        .game-next-btn {
+            margin-top: 12px;
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: inherit;
+            display: none;
+            transition: background .3s
+        }
+
+        .game-next-btn:hover {
+            background: var(--naranja)
+        }
+
+        .game-next-btn.show {
+            display: inline-block
+        }
+
+        /* ===== PRACTICE INPUT ===== */
+        .practice-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            justify-content: center
+        }
+
+        .practice-input {
+            border: 2px solid #cce0ef;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 1.1em;
+            font-family: inherit;
+            width: 120px;
+            text-align: center
+        }
+
+        .practice-check-btn {
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: .95em;
+            font-family: inherit;
+            transition: background .3s
+        }
+
+        .practice-check-btn:hover {
+            background: var(--naranja)
+        }
+
+        /* ===== METACOGNITION ===== */
+        .reflect-box {
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+            padding: 22px;
+            max-width: 700px;
+            width: 100%;
+            margin: 10px 0
+        }
+
+        .reflect-box .thought {
+            background: var(--bg-claro);
+            border-radius: 10px;
+            padding: 14px;
+            margin: 8px 0;
+            border-left: 4px solid var(--amarillo)
+        }
+
+        /* ===== CIERRE ===== */
+        .cierre {
+            background: linear-gradient(135deg, var(--azul), #1a3a47);
+            color: #fff;
+            text-align: center;
+            justify-content: center
+        }
+
+        .cierre .badge {
+            font-size: 5em;
+            margin-bottom: 10px
+        }
+
+        .cierre h2 {
+            font-size: 2em;
+            margin-bottom: 10px
+        }
+
+        .cierre p {
+            font-size: 1.15em;
+            opacity: .9;
+            max-width: 550px
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:700px) {
+            .slide {
+                padding: 50px 20px
+            }
+
+            .nav-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 18px
+            }
+
+            .portada h1 {
+                font-size: 1.6em
+            }
+
+            .formula {
+                font-size: 1.2em
+            }
+
+            .game-options {
+                grid-template-columns: 1fr
+            }
+
+            .symbol-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="deck" id="deck">
+
+        <!-- ==================== SLIDE 1: PORTADA ==================== -->
+        <div class="slide portada active" id="s1">
+            <div class="sub">Matemática · Segundo Básico · Lección 12</div>
+            <h1>Inecuaciones</h1>
+            <svg width="280" height="150" viewBox="0 0 280 150" style="margin:18px 0">
+                <rect x="10" y="15" width="110" height="50" rx="12" fill="rgba(255,255,255,.12)" stroke="#f7be00"
+                    stroke-width="2" />
+                <text x="65" y="47" fill="#fff" font-size="22" font-weight="bold" text-anchor="middle">5 &gt; 3</text>
+                <rect x="160" y="15" width="110" height="50" rx="12" fill="rgba(255,255,255,.12)" stroke="#f7be00"
+                    stroke-width="2" />
+                <text x="215" y="47" fill="#fff" font-size="22" font-weight="bold" text-anchor="middle">x &lt; 10</text>
+                <rect x="45" y="80" width="110" height="50" rx="12" fill="rgba(255,255,255,.12)" stroke="#db6015"
+                    stroke-width="2" />
+                <text x="100" y="112" fill="#fff" font-size="22" font-weight="bold" text-anchor="middle">2x ≥ 8</text>
+                <rect x="190" y="80" width="80" height="50" rx="12" fill="rgba(255,255,255,.12)" stroke="#db6015"
+                    stroke-width="2" />
+                <text x="230" y="112" fill="#fff" font-size="20" font-weight="bold" text-anchor="middle">y ≤ 6</text>
+            </svg>
+            <div class="msg">📊 "En matemáticas no siempre buscamos igualdad…<br>a veces queremos saber cuándo algo es
+                mayor o
+                menor."</div>
+        </div>
+
+        <!-- ==================== SLIDE 2: OBJETIVOS ==================== -->
+        <div class="slide" id="s2">
+            <div class="card">
+                <h2>🎯 Objetivos de Aprendizaje</h2>
+                <ul class="obj-list">
+                    <li>📌 <strong>Comprender</strong> qué es una inecuación.</li>
+                    <li>📌 <strong>Interpretar</strong> los símbolos de desigualdad.</li>
+                    <li>📌 <strong>Resolver</strong> inecuaciones paso a paso.</li>
+                    <li>📌 <strong>Comprender</strong> por qué cambia el sentido de la desigualdad al multiplicar o
+                        dividir por
+                        números negativos.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: CONOCIMIENTOS PREVIOS ==================== -->
+        <div class="slide" id="s3">
+            <div class="card">
+                <h2>🧠 Activación de Conocimientos Previos</h2>
+                <p style="color:#555;margin-bottom:14px">Antes de comenzar, piensa en lo siguiente:</p>
+                <ul class="obj-list">
+                    <li>🤔 ¿Qué significa que un número sea mayor que otro?</li>
+                    <li>🤔 ¿Qué símbolos usamos para comparar números?</li>
+                    <li>🤔 ¿Es lo mismo resolver una ecuación que una desigualdad?</li>
+                </ul>
+                <svg width="280" height="70" viewBox="0 0 280 70" style="margin-top:14px">
+                    <text x="30" y="45" font-size="32">🔢</text>
+                    <text x="90" y="48" font-size="20" fill="#244b5a" font-weight="bold">5 &gt; 3</text>
+                    <text x="170" y="45" font-size="32">⚖️</text>
+                    <text x="220" y="48" font-size="20" fill="#993921" font-weight="bold">x &lt; ?</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: DEFINICIÓN ==================== -->
+        <div class="slide content-slide" id="s4">
+            <div class="step-box">
+                <h2>📐 ¿Qué es una inecuación?</h2>
+                <p>Una <strong>inecuación</strong> es una <strong>desigualdad</strong> entre dos expresiones algebraicas
+                    que
+                    contiene una <strong>incógnita</strong> (un valor desconocido).</p>
+                <div class="formula">x + 3 &gt; 7</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+                    <div
+                        style="background:#fff5eb;border-radius:12px;padding:14px;border-left:4px solid var(--naranja)">
+                        <strong style="color:var(--naranja)">Lado izquierdo</strong>
+                        <p style="font-size:.95em;margin-top:4px"><strong>x + 3</strong> — contiene la incógnita.</p>
+                    </div>
+                    <div style="background:#e8f5e9;border-radius:12px;padding:14px;border-left:4px solid var(--verde)">
+                        <strong style="color:var(--verde)">Lado derecho</strong>
+                        <p style="font-size:.95em;margin-top:4px"><strong>7</strong> — el valor conocido.</p>
+                    </div>
+                </div>
+                <p style="text-align:center;margin-top:14px;color:#555">👉 Ahora buscamos <strong>los valores que hacen
+                        verdadera la desigualdad</strong>, no un solo valor como en las ecuaciones.</p>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: SÍMBOLOS ==================== -->
+        <div class="slide content-slide" id="s5">
+            <div class="step-box">
+                <h2>🔣 Símbolos de Desigualdad</h2>
+                <p>Estos son los cuatro símbolos que usamos para comparar:</p>
+                <div class="symbol-grid">
+                    <div class="symbol-card">
+                        <div class="sym">&gt;</div>
+                        <div class="name"><strong>Mayor que</strong></div>
+                        <div class="ex">Ejemplo: 8 &gt; 5</div>
+                    </div>
+                    <div class="symbol-card">
+                        <div class="sym">&lt;</div>
+                        <div class="name"><strong>Menor que</strong></div>
+                        <div class="ex">Ejemplo: 3 &lt; 7</div>
+                    </div>
+                    <div class="symbol-card">
+                        <div class="sym">≥</div>
+                        <div class="name"><strong>Mayor o igual que</strong></div>
+                        <div class="ex">Ejemplo: x ≥ 4</div>
+                    </div>
+                    <div class="symbol-card">
+                        <div class="sym">≤</div>
+                        <div class="name"><strong>Menor o igual que</strong></div>
+                        <div class="ex">Ejemplo: x ≤ 10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: PROPIEDAD SUMAR/RESTAR ==================== -->
+        <div class="slide content-slide" id="s6">
+            <div class="step-box">
+                <h2>📏 Propiedad: Sumar o restar el mismo número</h2>
+                <p>Cuando <strong>sumamos o restamos</strong> el mismo número en ambos lados de una desigualdad,
+                    <strong>el
+                        sentido se mantiene</strong>.</p>
+                <div class="formula">Si a &gt; b, entonces a + c &gt; b + c</div>
+                <div
+                    style="background:#f0faf5;border-left:4px solid var(--verde);border-radius:10px;padding:16px 20px;margin:12px 0">
+                    <div style="color:var(--verde);font-weight:bold;margin-bottom:6px">Ejemplo:</div>
+                    <div class="eq-steps">
+                        <div class="eq-step"><span class="step-num">1</span><span class="step-content">x + 3 &gt;
+                                7</span></div>
+                        <div class="eq-step highlight"><span class="step-num">2</span><span
+                                class="step-content">Restamos 3 en ambos
+                                lados: &nbsp; x + 3 <strong>− 3</strong> &gt; 7 <strong>− 3</strong></span></div>
+                        <div class="eq-step result"><span class="step-num">✓</span><span class="step-content">x &gt;
+                                4</span></div>
+                    </div>
+                    <p style="margin-top:8px;color:#555;font-size:.95em">✅ La desigualdad se mantiene igual: sigue
+                        siendo "&gt;"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: CAMBIO DE SENTIDO - REGLA ==================== -->
+        <div class="slide content-slide" id="s7">
+            <div class="step-box">
+                <h2>🔴 Regla Fundamental: Cambio de sentido</h2>
+                <p>Cuando se <strong>multiplica o divide</strong> una desigualdad por un <strong>número
+                        negativo</strong>, <span style="color:var(--rojo);font-weight:bold">el sentido de la desigualdad
+                        CAMBIA</span>.</p>
+                <div class="change-box">
+                    <p style="font-weight:bold;font-size:1.1em">⚠️ ¡Regla importantísima!</p>
+                    <div class="big-sym" style="color:var(--azul)">&gt; &nbsp;se convierte en&nbsp; <span
+                            style="color:var(--rojo)">&lt;</span></div>
+                    <div class="big-sym" style="color:var(--azul)">&lt; &nbsp;se convierte en&nbsp; <span
+                            style="color:var(--rojo)">&gt;</span></div>
+                    <p style="margin-top:8px;font-size:.95em">Esto aplica a ≥ y ≤ también.</p>
+                </div>
+                <p style="text-align:center;margin-top:10px;color:#555">Veamos <strong>por qué</strong> sucede esto con
+                    un
+                    ejemplo numérico…</p>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: CAMBIO - EJEMPLO MULTIPLICACIÓN ==================== -->
+        <div class="slide content-slide" id="s8">
+            <div class="step-box">
+                <h2>🔍 ¿Por qué cambia? — Multiplicación por negativo</h2>
+                <p>Partimos de una desigualdad <strong>verdadera</strong>:</p>
+                <div class="eq-steps">
+                    <div class="eq-step"><span class="step-num">1</span><span class="step-content"
+                            style="font-size:1.3em;font-weight:bold">8 &gt; 4 &nbsp; ✅ Verdadero</span></div>
+                    <div class="eq-step highlight"><span class="step-num">2</span><span
+                            class="step-content">Multiplicamos ambos
+                            lados por <strong style="color:var(--rojo)">−1</strong>:</span></div>
+                    <div class="eq-step warning"><span class="step-num">3</span><span class="step-content">8 × (−1) &gt;
+                            4 × (−1)
+                            → &nbsp;<strong>−8 &gt; −4</strong></span></div>
+                    <div class="eq-step" style="background:#fce4e4"><span class="step-num">✗</span><span
+                            class="step-content" style="color:var(--rojo);font-weight:bold">¡FALSO! −8 NO es mayor que
+                            −4</span></div>
+                </div>
+                <div style="background:#d4edda;border-radius:12px;padding:14px;margin-top:14px;text-align:center">
+                    <p style="font-weight:bold;color:#155724;font-size:1.1em">La relación correcta es: <span
+                            style="font-size:1.3em">−8 <span style="color:var(--rojo)">&lt;</span> −4</span></p>
+                    <p style="color:#155724;margin-top:6px">✅ Por eso debemos <strong>invertir el símbolo</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: CAMBIO - EJEMPLO DIVISIÓN ==================== -->
+        <div class="slide content-slide" id="s9">
+            <div class="step-box">
+                <h2>🔍 ¿Por qué cambia? — División por negativo</h2>
+                <p>Veamos otro ejemplo con <strong>división</strong>:</p>
+                <div class="eq-steps">
+                    <div class="eq-step"><span class="step-num">1</span><span class="step-content"
+                            style="font-size:1.3em;font-weight:bold">10 &gt; 5 &nbsp; ✅ Verdadero</span></div>
+                    <div class="eq-step highlight"><span class="step-num">2</span><span class="step-content">Dividimos
+                            ambos lados
+                            entre <strong style="color:var(--rojo)">−2</strong>:</span></div>
+                    <div class="eq-step warning"><span class="step-num">3</span><span class="step-content">10 ÷ (−2)
+                            &gt; 5 ÷ (−2)
+                            → &nbsp;<strong>−5 &gt; −2.5</strong></span></div>
+                    <div class="eq-step" style="background:#fce4e4"><span class="step-num">✗</span><span
+                            class="step-content" style="color:var(--rojo);font-weight:bold">¡FALSO! −5 NO es mayor que
+                            −2.5</span></div>
+                </div>
+                <div style="background:#d4edda;border-radius:12px;padding:14px;margin-top:14px;text-align:center">
+                    <p style="font-weight:bold;color:#155724;font-size:1.1em">La relación correcta es: <span
+                            style="font-size:1.3em">−5 <span style="color:var(--rojo)">&lt;</span> −2.5</span></p>
+                    <p style="color:#155724;margin-top:6px">✅ Al dividir por un negativo, también se <strong>invierte el
+                            signo</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: EJEMPLO 1 ==================== -->
+        <div class="slide content-slide" id="s10">
+            <div class="step-box">
+                <h2>✏️ Ejemplo 1 — Inecuación simple</h2>
+                <div class="formula">x + 6 &gt; 15</div>
+                <div class="eq-steps">
+                    <div class="eq-step highlight"><span class="step-num">1</span><span class="step-content">Restamos 6
+                            en ambos
+                            lados: &nbsp; x + 6 <strong>− 6</strong> &gt; 15 <strong>− 6</strong></span></div>
+                    <div class="eq-step result"><span class="step-num">✓</span><span class="step-content"
+                            style="font-size:1.2em">x &gt; 9</span></div>
+                </div>
+                <div
+                    style="background:var(--bg-claro);border-radius:12px;padding:14px;margin-top:14px;border-left:4px solid var(--amarillo)">
+                    <p style="color:#555">💡 <strong>Interpretación:</strong> Todos los números <strong>mayores que
+                            9</strong>
+                        cumplen la desigualdad.</p>
+                    <p style="color:#888;font-size:.9em;margin-top:6px">Por ejemplo: 10, 15, 100... todos son
+                        soluciones.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 11: EJEMPLO 2 ==================== -->
+        <div class="slide content-slide" id="s11">
+            <div class="step-box">
+                <h2>✏️ Ejemplo 2 — Multiplicación por número negativo</h2>
+                <div class="formula">−2x &gt; 10</div>
+                <div class="eq-steps">
+                    <div class="eq-step highlight"><span class="step-num">1</span><span class="step-content">Dividimos
+                            entre
+                            <strong style="color:var(--rojo)">−2</strong>: &nbsp; −2x ÷ (−2) &nbsp; &nbsp; 10 ÷
+                            (−2)</span></div>
+                    <div class="eq-step warning"><span class="step-num">2</span><span class="step-content"><strong
+                                style="color:var(--rojo)">⚠️ ¡Cambiamos el sentido!</strong> porque dividimos por un
+                            número
+                            negativo.</span></div>
+                    <div class="eq-step result"><span class="step-num">✓</span><span class="step-content"
+                            style="font-size:1.2em">x <span style="color:var(--rojo)">&lt;</span> −5</span></div>
+                </div>
+                <div class="change-box" style="margin-top:14px">
+                    <p>El símbolo cambió de <strong style="font-size:1.3em;color:var(--azul)">&gt;</strong> a <strong
+                            style="font-size:1.3em;color:var(--rojo)">&lt;</strong> porque dividimos entre un número
+                        <strong>negativo</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 12: EJEMPLO 3 ==================== -->
+        <div class="slide content-slide" id="s12">
+            <div class="step-box">
+                <h2>✏️ Ejemplo 3 — Inecuación con paréntesis</h2>
+                <div class="formula">3(x − 2) ≥ 9</div>
+                <div class="eq-steps">
+                    <div class="eq-step highlight"><span class="step-num">1</span><span class="step-content">Aplicamos
+                            distributiva: &nbsp; <strong>3x − 6 ≥ 9</strong></span></div>
+                    <div class="eq-step highlight"><span class="step-num">2</span><span class="step-content">Sumamos 6
+                            en ambos
+                            lados: &nbsp; 3x − 6 <strong>+ 6</strong> ≥ 9 <strong>+ 6</strong></span></div>
+                    <div class="eq-step"><span class="step-num">3</span><span class="step-content">Obtenemos: &nbsp;
+                            <strong>3x ≥
+                                15</strong></span></div>
+                    <div class="eq-step highlight"><span class="step-num">4</span><span class="step-content">Dividimos
+                            entre 3
+                            (positivo, NO cambia el signo): &nbsp; 3x ÷ 3 ≥ 15 ÷ 3</span></div>
+                    <div class="eq-step result"><span class="step-num">✓</span><span class="step-content"
+                            style="font-size:1.2em">x ≥ 5</span></div>
+                </div>
+                <p style="text-align:center;margin-top:10px;color:#555">✅ Aquí el símbolo <strong>no cambia</strong>
+                    porque
+                    dividimos entre un número <strong>positivo</strong>.</p>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 13: EJEMPLO 4 ==================== -->
+        <div class="slide content-slide" id="s13">
+            <div class="step-box">
+                <h2>✏️ Ejemplo 4 — Inecuación con denominadores</h2>
+                <div class="formula">x / 3 + 2 &gt; 5</div>
+                <div class="eq-steps">
+                    <div class="eq-step highlight"><span class="step-num">1</span><span class="step-content">Restamos 2
+                            en ambos
+                            lados: &nbsp; x / 3 + 2 <strong>− 2</strong> &gt; 5 <strong>− 2</strong></span></div>
+                    <div class="eq-step"><span class="step-num">2</span><span class="step-content">Obtenemos: &nbsp;
+                            <strong>x / 3
+                                &gt; 3</strong></span></div>
+                    <div class="eq-step highlight"><span class="step-num">3</span><span
+                            class="step-content">Multiplicamos ambos
+                            lados por <strong>3</strong> (positivo, NO cambia el signo):</span></div>
+                    <div class="eq-step"><span class="step-num">4</span><span class="step-content">(x / 3) × 3 &gt; 3 ×
+                            3</span>
+                    </div>
+                    <div class="eq-step result"><span class="step-num">✓</span><span class="step-content"
+                            style="font-size:1.2em">x &gt; 9</span></div>
+                </div>
+                <div
+                    style="background:var(--bg-claro);border-radius:12px;padding:14px;margin-top:14px;border-left:4px solid var(--amarillo)">
+                    <p style="color:#555">💡 <strong>Recuerda:</strong> Para eliminar un denominador, multiplicamos
+                        ambos lados
+                        por ese número. Si el denominador es <strong>positivo</strong>, el signo de la desigualdad
+                        <strong>no
+                            cambia</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 14: ACTIVIDAD COMPRENSIÓN ==================== -->
+        <div class="slide" id="s14">
+            <div class="quiz-wrap">
+                <div class="card">
+                    <h2>📝 Actividad de Comprensión</h2>
+                </div>
+                <div class="q-block" id="qA1">
+                    <p class="q">1. ¿Cuál es el símbolo correcto? &nbsp; 12 ___ 5</p>
+                    <div class="opts">
+                        <button class="opt-btn" onclick="checkQ(this,false,'qA1')">12 &lt; 5</button>
+                        <button class="opt-btn" onclick="checkQ(this,true,'qA1')">12 &gt; 5</button>
+                        <button class="opt-btn" onclick="checkQ(this,false,'qA1')">12 = 5</button>
+                    </div>
+                    <div class="feedback" id="fbA1"></div>
+                    <button class="retry-btn" onclick="retryQ('qA1')">🔄 Intentar de nuevo</button>
+                </div>
+                <div class="q-block" id="qA2">
+                    <p class="q">2. Al resolver −3x &gt; 12, ¿debe cambiar el sentido de la desigualdad?</p>
+                    <div class="opts">
+                        <button class="opt-btn" onclick="checkQ(this,true,'qA2')">Sí, porque dividimos entre un número
+                            negativo</button>
+                        <button class="opt-btn" onclick="checkQ(this,false,'qA2')">No, el signo siempre se mantiene
+                            igual</button>
+                    </div>
+                    <div class="feedback" id="fbA2"></div>
+                    <button class="retry-btn" onclick="retryQ('qA2')">🔄 Intentar de nuevo</button>
+                </div>
+                <div class="q-block" id="qA3">
+                    <p class="q">3. Resuelve: x + 4 &gt; 10. ¿Cuál es la solución?</p>
+                    <div class="opts">
+                        <button class="opt-btn" onclick="checkQ(this,false,'qA3')">x &gt; 14</button>
+                        <button class="opt-btn" onclick="checkQ(this,true,'qA3')">x &gt; 6</button>
+                        <button class="opt-btn" onclick="checkQ(this,false,'qA3')">x &lt; 6</button>
+                    </div>
+                    <div class="feedback" id="fbA3"></div>
+                    <button class="retry-btn" onclick="retryQ('qA3')">🔄 Intentar de nuevo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 14: JUEGO "MAYOR O MENOR" ==================== -->
+        <div class="slide" id="s15">
+            <div class="game-wrap">
+                <div class="card" style="text-align:center">
+                    <h2 style="justify-content:center">🎮 Juego: Mayor o Menor</h2>
+                    <p style="color:#555">Después de la operación, ¿la desigualdad es <strong>verdadera</strong> o
+                        <strong>falsa</strong>?
+                    </p>
+                </div>
+                <div class="game-eq" id="gameArea">
+                    <div class="eq-display" id="gameDisplay"></div>
+                    <div class="eq-question" id="gameQuestion"></div>
+                    <div class="game-options" id="gameOpts"></div>
+                    <div class="game-feedback" id="gameFb"></div>
+                    <button class="game-next-btn" id="gameNextBtn" onclick="nextGameQ()">Siguiente ➡️</button>
+                </div>
+                <div class="game-score" id="gameScore">Puntos: 0 / 0</div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 15: APLICACIÓN PRÁCTICA ==================== -->
+        <div class="slide" id="s16">
+            <div class="step-box">
+                <h2>🌍 Aplicación Práctica</h2>
+                <div
+                    style="background:#fff5eb;border-radius:12px;padding:16px;border-left:4px solid var(--naranja);margin-bottom:14px">
+                    <p style="font-weight:bold;color:var(--naranja)">📖 Problema:</p>
+                    <p style="margin-top:6px">"Un estudiante necesita <strong>al menos 70 puntos</strong> para aprobar.
+                        Si ya
+                        tiene <strong>52 puntos</strong>, ¿cuántos puntos más necesita?"</p>
+                </div>
+                <p style="font-weight:bold;color:var(--azul)">Planteamos la inecuación:</p>
+                <div class="eq-steps">
+                    <div class="eq-step"><span class="step-num">1</span><span class="step-content">Llamamos
+                            <strong>x</strong> a
+                            los puntos que necesita.</span></div>
+                    <div class="eq-step highlight"><span class="step-num">2</span><span class="step-content">Planteamos:
+                            &nbsp;
+                            <strong>52 + x ≥ 70</strong></span></div>
+                    <div class="eq-step highlight"><span class="step-num">3</span><span class="step-content">Restamos
+                            52: &nbsp; x
+                            ≥ 70 − 52</span></div>
+                    <div class="eq-step result"><span class="step-num">✓</span><span class="step-content"
+                            style="font-size:1.15em">x ≥ 18</span></div>
+                </div>
+                <div style="background:#d4edda;border-radius:12px;padding:14px;margin-top:12px;text-align:center">
+                    <p style="font-weight:bold;color:#155724">💡 El estudiante necesita <strong>al menos 18 puntos
+                            más</strong>
+                        para aprobar.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 16: REPASO FINAL ==================== -->
+        <div class="slide" id="s17">
+            <div class="quiz-wrap">
+                <div class="card">
+                    <h2>🔁 Repaso Final</h2>
+                    <p style="color:#555">Resuelve estos 3 ejercicios:</p>
+                </div>
+
+                <div class="q-block" id="qR1">
+                    <p class="q">1. Inecuación simple: &nbsp; x − 5 &lt; 3</p>
+                    <div class="practice-input-wrap">
+                        <span style="font-weight:bold;color:var(--azul)">x &lt;</span>
+                        <input class="practice-input" id="inputR1" type="number" placeholder="?">
+                        <button class="practice-check-btn" onclick="checkPractice('R1',8,'<')">Verificar</button>
+                    </div>
+                    <div class="feedback" id="fbR1"></div>
+                    <button class="retry-btn" onclick="retryPractice('R1')">🔄 Intentar de nuevo</button>
+                </div>
+
+                <div class="q-block" id="qR2">
+                    <p class="q">2. Con número negativo: &nbsp; −4x &lt; 20</p>
+                    <div class="practice-input-wrap">
+                        <span style="font-weight:bold;color:var(--azul)">x &gt;</span>
+                        <input class="practice-input" id="inputR2" type="number" placeholder="?">
+                        <button class="practice-check-btn" onclick="checkPractice('R2',-5,'>')">Verificar</button>
+                    </div>
+                    <div class="feedback" id="fbR2"></div>
+                    <button class="retry-btn" onclick="retryPractice('R2')">🔄 Intentar de nuevo</button>
+                </div>
+
+                <div class="q-block" id="qR3">
+                    <p class="q">3. Con paréntesis: &nbsp; 2(x + 1) ≤ 10</p>
+                    <div class="practice-input-wrap">
+                        <span style="font-weight:bold;color:var(--azul)">x ≤</span>
+                        <input class="practice-input" id="inputR3" type="number" placeholder="?">
+                        <button class="practice-check-btn" onclick="checkPractice('R3',4,'≤')">Verificar</button>
+                    </div>
+                    <div class="feedback" id="fbR3"></div>
+                    <button class="retry-btn" onclick="retryPractice('R3')">🔄 Intentar de nuevo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 17: METACOGNICIÓN ==================== -->
+        <div class="slide" id="s18">
+            <div class="reflect-box">
+                <h2 style="color:var(--azul);margin-bottom:14px">💭 Reflexión Final</h2>
+                <div class="thought">
+                    <p>🤔 ¿Cuándo cambia el sentido de la desigualdad?</p>
+                </div>
+                <div class="thought">
+                    <p>🤔 ¿Cómo puedo verificar si una desigualdad es correcta?</p>
+                </div>
+                <div class="thought">
+                    <p>🤔 ¿Qué diferencia principal hay entre una ecuación y una inecuación?</p>
+                </div>
+                <p style="text-align:center;margin-top:16px;color:#555;font-style:italic">Tómate un momento para pensar
+                    en tus
+                    respuestas. El aprendizaje es un proceso. 🌱</p>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 18: CIERRE ==================== -->
+        <div class="slide cierre" id="s19">
+            <div class="badge">⭐</div>
+            <h2>¡Buen trabajo!</h2>
+            <p>Has completado la lección sobre <strong>Inecuaciones</strong>.</p>
+            <p style="margin-top:14px;font-size:1.1em">"Resolver inecuaciones nos permite encontrar <strong>rangos de
+                    soluciones</strong>, no solo un valor."</p>
+            <div
+                style="margin-top:20px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 28px;display:inline-block;font-weight:bold;font-size:1.1em;letter-spacing:1px">
+                COLEGIO ESCOLARIS<br>¡SIGUE ADELANTE!</div>
+        </div>
+
+    </div><!-- end deck -->
+
+    <!-- NAVIGATION ARROWS -->
+    <button class="nav-arrow left" id="prevBtn" disabled onclick="go(-1)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </button>
+    <button class="nav-arrow right" id="nextBtn" onclick="go(1)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </button>
+    <div class="progress" id="progress"></div>
+    <div class="slide-counter" id="counter"></div>
+
+    <script>
+        /* ===== NAVIGATION ===== */
+        const slides = document.querySelectorAll('.slide');
+        let cur = 0;
+        function go(d) {
+            if (cur + d < 0 || cur + d >= slides.length) return;
+            slides[cur].classList.remove('active');
+            cur += d;
+            slides[cur].classList.add('active');
+            slides[cur].scrollTop = 0;
+            update();
+        }
+        function update() {
+            document.getElementById('prevBtn').disabled = cur === 0;
+            document.getElementById('nextBtn').disabled = cur === slides.length - 1;
+            document.getElementById('progress').style.width = ((cur + 1) / slides.length * 100) + '%';
+            document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') go(1);
+            if (e.key === 'ArrowLeft') go(-1);
+        });
+        update();
+
+        /* ===== QUIZ FUNCTIONS ===== */
+        function checkQ(btn, correct, id) {
+            const block = document.getElementById(id);
+            const fb = document.getElementById('fb' + id.replace('q', ''));
+            const retry = block.querySelector('.retry-btn');
+            block.querySelectorAll('.opt-btn').forEach(b => b.style.pointerEvents = 'none');
+            if (correct) {
+                btn.classList.add('correct');
+                fb.className = 'feedback show ok';
+                fb.textContent = '✅ ¡Correcto! Muy bien.';
+            } else {
+                btn.classList.add('wrong');
+                fb.className = 'feedback show no';
+                fb.textContent = '❌ Incorrecto. Inténtalo de nuevo.';
+                retry.classList.add('show');
+            }
+        }
+        function retryQ(id) {
+            const block = document.getElementById(id);
+            block.querySelectorAll('.opt-btn').forEach(b => { b.classList.remove('correct', 'wrong'); b.style.pointerEvents = 'auto' });
+            const fb = document.getElementById('fb' + id.replace('q', ''));
+            fb.className = 'feedback';
+            block.querySelector('.retry-btn').classList.remove('show');
+        }
+
+        /* ===== PRACTICE (INPUT) ===== */
+        function checkPractice(id, answer, symbol) {
+            const input = document.getElementById('input' + id);
+            const fb = document.getElementById('fb' + id);
+            const block = document.getElementById('q' + id);
+            const retry = block.querySelector('.retry-btn');
+            const val = parseFloat(input.value);
+            if (isNaN(val)) { fb.className = 'feedback show no'; fb.textContent = '⚠️ Escribe un número.'; return; }
+            if (val === answer) {
+                fb.className = 'feedback show ok';
+                fb.textContent = '✅ ¡Correcto! x ' + symbol + ' ' + answer;
+                input.style.borderColor = '#27ae60';
+                input.disabled = true;
+            } else {
+                fb.className = 'feedback show no';
+                fb.textContent = '❌ Incorrecto. Revisa los pasos e inténtalo de nuevo.';
+                retry.classList.add('show');
+            }
+        }
+        function retryPractice(id) {
+            const input = document.getElementById('input' + id);
+            const fb = document.getElementById('fb' + id);
+            const block = document.getElementById('q' + id);
+            input.value = ''; input.disabled = false; input.style.borderColor = '#cce0ef';
+            fb.className = 'feedback';
+            block.querySelector('.retry-btn').classList.remove('show');
+        }
+
+        /* ===== GAME: "MAYOR O MENOR" ===== */
+        const gameData = [
+            { display: '6 > 2', op: 'Multiplicamos ambos lados por −1', result: '−6 > −2', correct: false, explain: '¡Falso! −6 < −2. Al multiplicar por negativo el signo cambia.' },
+            { display: '10 > 4', op: 'Sumamos 3 a ambos lados', result: '13 > 7', correct: true, explain: '¡Verdadero! Sumar no cambia el sentido de la desigualdad.' },
+            { display: '8 < 15', op: 'Dividimos ambos lados entre −1', result: '−8 < −15', correct: false, explain: '¡Falso! −8 > −15. Al dividir por negativo el signo se invierte.' },
+            { display: '3 ≤ 9', op: 'Restamos 2 a ambos lados', result: '1 ≤ 7', correct: true, explain: '¡Verdadero! Restar mantiene la desigualdad.' },
+            { display: '12 > 6', op: 'Multiplicamos ambos lados por −2', result: '−24 > −12', correct: false, explain: '¡Falso! −24 < −12. Al multiplicar por negativo el signo cambia.' }
+        ];
+        let gIdx = 0, gScore = 0, gTotal = 0;
+
+        function loadGameQ() {
+            if (gIdx >= gameData.length) {
+                document.getElementById('gameArea').innerHTML = '<div style="padding:30px;text-align:center"><div style="font-size:3em;margin-bottom:10px">🏆</div><h3 style="color:var(--azul)">¡Juego terminado!</h3><p style="margin-top:10px;font-size:1.1em">Obtuviste <strong>' + gScore + ' de ' + gTotal + '</strong> respuestas correctas.</p></div>';
+                return;
+            }
+            const q = gameData[gIdx];
+            document.getElementById('gameDisplay').textContent = q.display;
+            document.getElementById('gameQuestion').innerHTML = 'Operación: <strong>' + q.op + '</strong><br>Resultado: <strong>' + q.result + '</strong>';
+            document.getElementById('gameOpts').innerHTML = '<button class="game-opt" onclick="checkGame(true)">✅ Verdadero</button><button class="game-opt" onclick="checkGame(false)">❌ Falso</button>';
+            document.getElementById('gameFb').className = 'game-feedback';
+            document.getElementById('gameFb').textContent = '';
+            document.getElementById('gameNextBtn').className = 'game-next-btn';
+        }
+        function checkGame(ans) {
+            const q = gameData[gIdx]; gTotal++;
+            const correct = ans === q.correct;
+            const fb = document.getElementById('gameFb');
+            const opts = document.querySelectorAll('#gameOpts .game-opt');
+            opts.forEach(o => o.style.pointerEvents = 'none');
+            if (correct) {
+                gScore++;
+                fb.className = 'game-feedback show'; fb.style.background = '#d4edda'; fb.style.color = '#155724';
+                fb.textContent = '✅ ' + q.explain;
+                opts[ans ? 0 : 1].classList.add('correct');
+            } else {
+                fb.className = 'game-feedback show'; fb.style.background = '#f8d7da'; fb.style.color = '#721c24';
+                fb.textContent = '❌ ' + q.explain;
+                opts[ans ? 0 : 1].classList.add('wrong');
+            }
+            document.getElementById('gameScore').textContent = 'Puntos: ' + gScore + ' / ' + gTotal;
+            document.getElementById('gameNextBtn').className = 'game-next-btn show';
+        }
+        function nextGameQ() { gIdx++; loadGameQ(); }
+        loadGameQ();
+    </script>
+</body>
+
+</html>
